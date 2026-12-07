@@ -1,0 +1,21 @@
+# gitleaks configuration for this repository.
+# The default rule set stays on; only the paths and patterns below are silenced.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "known false positives"
+paths = [
+    # Third-party sources under a server's vendor/: not ours to fix, and full of
+    # test data that the general key-finding heuristics match on. Anchored per
+    # server, so a directory named vendor/ anywhere else stays scanned.
+    '''^servers/[^/]+/vendor/.*''',
+]
+
+regexes = [
+    # References to environment variables, not values
+    '''\$\{?MCP_AUTH_TOKEN\}?''',
+    # Placeholders in documentation
+    '''<bearer[- ]token>''',
+]
